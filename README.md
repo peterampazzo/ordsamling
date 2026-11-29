@@ -62,7 +62,7 @@ pnpm build
 
 `typecheck` checks both the application and the Pages Functions/configuration project. Server endpoint tests live in `tests/`, outside the deployable `functions/` directory. With the built app served by `pnpm exec vite preview --port 4173`, run `pnpm exec playwright test --config=playwright.ci.config.ts` for browser checks.
 
-The release tag is the displayed version authority: the release workflow writes `public/version.json` during the build. `package.json` is a private application manifest, not a separately released package.
+The release tag is the displayed version authority: the deploy workflows pass it to the build as `VITE_APP_VERSION` (with `VITE_BUILD_TIME`), and Settings shows it. Preview builds show `preview-<commit>`, local builds show `dev`. `package.json` is a private application manifest, not a separately released package.
 
 React Router uses the patched v7 release. The compatible XML-parser security patch is pinned through the project's pnpm override and lockfile. Mammoth is used only through its browser/library API; its unused `argparse` dependency is excluded to remove the unpatched `sprintf-js` dependency. Mammoth's command-line executable is not supported by this application's install. Browser tests cover actual `.docx` text extraction as well as routing.
 

@@ -428,6 +428,7 @@ settings:
     english: "English"
     italian: "Italian"
   aiActive: "AI"
+  version: "Version {version}"
 
 landing:
   openApp: "Open app"

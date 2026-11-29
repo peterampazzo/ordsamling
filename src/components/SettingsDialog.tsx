@@ -72,6 +72,7 @@ import { fetchAvailableModels, type GeminiModelInfo } from "@/lib/gemini-models"
 import { validateGeminiKey, type KeyValidationStatus, getLastPrompt } from "@/lib/gemini";
 import { t, getLang, setLang, AVAILABLE_LANGS } from "@/i18n";
 import type { LexisEntry } from "@/lib/lexicon";
+import { appVersionLabel } from "@/lib/appVersion";
 import type { SyncState } from "@/hooks/useGoogleSheets";
 
 // ---------------------------------------------------------------------------
@@ -786,6 +787,9 @@ export function SettingsDialog({
             >
               Privacy Policy
             </Link>
+          </p>
+          <p className="text-[11px] text-muted-foreground">
+            {t("settings.version", { version: appVersionLabel(uiLang) })}
           </p>
         </section>
       </DialogContent>
