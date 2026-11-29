@@ -48,6 +48,7 @@ describe("findEntryIssues", () => {
     expect(findEntryIssues(entry({ danish: "købe_ind", type: "verb" }))).toContain("underscore");
     expect(findEntryIssues(entry({ danish: "svare", type: "verb", grammar: { perfect: "har svarede" } }))).toEqual(["perfectForm"]);
     expect(findEntryIssues(entry({ danish: "sove", type: "verb", translations: { it: "sonno" } }))).toEqual(["translationNotVerb"]);
+    expect(findEntryIssues(entry({ danish: "sove", type: "verb", translations: { it: "sonno" } }), new Set(), [])).toEqual([]);
     expect(findEntryIssues(entry({ danish: "han havde købt en fin taske til sin mor", type: "expression" }))).toEqual(["sentence"]);
   });
 });

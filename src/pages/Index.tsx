@@ -21,6 +21,7 @@ import type { LexisEntry } from "@/hooks/useLexicon";
 import { ENTRY_TYPES, entryTypeLabel, stripInfinitiveMarker, type EntryType } from "@/lib/lexicon";
 import { loadBoxStates, pickDue } from "@/lib/quizHistory";
 import { findLexiconIssues } from "@/lib/lexiconHealth";
+import { useExtraLanguages } from "@/hooks/useVisibleLanguages";
 import { updateAppBadge } from "@/lib/appBadge";
 
 const sortKey = (e: LexisEntry): string => {
@@ -98,7 +99,8 @@ const Index = ({ demo = false }: { demo?: boolean }) => {
     });
   };
 
-  const issues = useMemo(() => findLexiconIssues(allEntries), [allEntries]);
+  const extraLanguages = useExtraLanguages();
+  const issues = useMemo(() => findLexiconIssues(allEntries, extraLanguages), [allEntries, extraLanguages]);
 
   const filtered = useMemo(
     () => entries.filter(

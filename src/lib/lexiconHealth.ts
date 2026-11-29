@@ -64,7 +64,12 @@ function isCapitalized(value: string): boolean {
   return v.length > 1 && (lowercaseLeadingWord(v) !== v || /^I\s/.test(v));
 }
 
-export function findEntryIssues(entry: LexisEntry, adjectiveKeys: Set<string> = new Set()): EntryIssue[] {
+/** `languages` limits the translation check to enabled extra languages; omit it to check all. */
+export function findEntryIssues(
+  entry: LexisEntry,
+  adjectiveKeys: Set<string> = new Set(),
+  languages?: readonly string[],
+): EntryIssue[] {
   const issues: EntryIssue[] = [];
   const hasInflections = Boolean(
     entry.grammar?.singularDefinite || entry.grammar?.pluralIndefinite || entry.grammar?.present,
@@ -78,6 +83,7 @@ export function findEntryIssues(entry: LexisEntry, adjectiveKeys: Set<string> = 
   }
   if (entry.type === "verb") {
     for (const [code, value] of Object.entries(entry.translations ?? {})) {
+      if (languages && !languages.includes(code)) continue;
       const pattern = INFINITIVE_PATTERNS[code];
       const first = (value.split(/[,/;]/)[0] ?? "").trim().replace(/^(?:(?:non|no|ne|se)\s+|s')/i, "");
       if (pattern && first && !pattern.test(firstWord(first))) {
@@ -91,11 +97,11 @@ export function findEntryIssues(entry: LexisEntry, adjectiveKeys: Set<string> = 
 }
 
 /** Entries with at least one likely data problem, keyed by entry id. */
-export function findLexiconIssues(entries: LexisEntry[]): Map<string, EntryIssue[]> {
+export function findLexiconIssues(entries: LexisEntry[], languages?: readonly string[]): Map<string, EntryIssue[]> {
   const adjectiveKeys = new Set(entries.filter((e) => e.type === "adjective").map((e) => entryKey(e)));
   const out = new Map<string, EntryIssue[]>();
   for (const entry of entries) {
-    const issues = findEntryIssues(entry, adjectiveKeys);
+    const issues = findEntryIssues(entry, adjectiveKeys, languages);
     if (issues.length > 0) out.set(entry.id, issues);
   }
   return out;
