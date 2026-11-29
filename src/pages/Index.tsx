@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { Search, BookOpen, ArrowDownAZ, Clock, Plus, Upload, Brain, X, Filter, Settings as SettingsIcon } from "lucide-react";
+import { Search, BookOpen, ArrowDownAZ, Clock, Plus, Upload, Brain, X, Filter, Settings as SettingsIcon, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import { CloudSyncIndicator } from "@/components/CloudSyncIndicator";
 import { StreakRing } from "@/components/StreakRing";
@@ -20,6 +20,7 @@ import { useGoogleSheets } from "@/hooks/useGoogleSheets";
 import type { LexisEntry } from "@/hooks/useLexicon";
 import { ENTRY_TYPES, entryTypeLabel, stripInfinitiveMarker, type EntryType } from "@/lib/lexicon";
 import { loadBoxStates, pickDue } from "@/lib/quizHistory";
+import { findLexiconIssues } from "@/lib/lexiconHealth";
 import { updateAppBadge } from "@/lib/appBadge";
 
 const sortKey = (e: LexisEntry): string => {
@@ -69,6 +70,7 @@ const Index = ({ demo = false }: { demo?: boolean }) => {
   const [sort, setSort] = useState<SortMode>("alpha");
   const [filterOpen, setFilterOpen] = useState(false);
   const [typeFilters, setTypeFilters] = useState<Set<EntryType>>(new Set());
+  const [reviewOnly, setReviewOnly] = useState(false);
   // demo prop is the source of truth — no sessionStorage flag needed
 
   // Task 7.1 — focus management for the Add Entry dialog
@@ -96,10 +98,15 @@ const Index = ({ demo = false }: { demo?: boolean }) => {
     });
   };
 
+  const issues = useMemo(() => findLexiconIssues(allEntries), [allEntries]);
+
   const filtered = useMemo(
-    () => typeFilters.size === 0 ? entries : entries.filter((e) => typeFilters.has(e.type)),
-    [entries, typeFilters],
+    () => entries.filter(
+      (e) => (typeFilters.size === 0 || typeFilters.has(e.type)) && (!reviewOnly || issues.has(e.id)),
+    ),
+    [entries, typeFilters, reviewOnly, issues],
   );
+  const activeFilterCount = typeFilters.size + (reviewOnly ? 1 : 0);
 
   const sorted = useMemo(() => sortEntries(filtered, sort), [filtered, sort]);
 
@@ -354,16 +361,16 @@ const Index = ({ demo = false }: { demo?: boolean }) => {
                     aria-haspopup="true"
                     aria-expanded={filterOpen}
                     className={`flex items-center gap-1 px-2.5 py-1 text-[11px] rounded-full border transition-colors ${
-                      typeFilters.size > 0
+                      activeFilterCount > 0
                         ? "bg-primary text-primary-foreground border-primary shadow-sm"
                         : "bg-secondary/80 text-secondary-foreground border-border hover:border-primary/40"
                     }`}
                   >
                     <Filter className="h-3 w-3 shrink-0" aria-hidden />
                     {t("common.filter")}
-                    {typeFilters.size > 0 && (
+                    {activeFilterCount > 0 && (
                       <span className="ml-0.5 bg-primary-foreground/20 rounded-full px-1.5 text-[10px]">
-                        {typeFilters.size}
+                        {activeFilterCount}
                       </span>
                     )}
                   </button>
@@ -382,10 +389,23 @@ const Index = ({ demo = false }: { demo?: boolean }) => {
                         <span className="capitalize">{entryTypeLabel(type)}</span>
                       </label>
                     ))}
-                    {typeFilters.size > 0 && (
+                    {(issues.size > 0 || reviewOnly) && (
+                      <label className="flex items-center gap-2 px-2 py-1.5 mt-1 border-t border-border rounded-md hover:bg-accent cursor-pointer text-sm">
+                        <Checkbox
+                          checked={reviewOnly}
+                          onCheckedChange={(checked) => setReviewOnly(checked === true)}
+                        />
+                        <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden />
+                        <span>{t("index.needsReview", { count: issues.size })}</span>
+                      </label>
+                    )}
+                    {activeFilterCount > 0 && (
                       <button
                         type="button"
-                        onClick={() => setTypeFilters(new Set())}
+                        onClick={() => {
+                          setTypeFilters(new Set());
+                          setReviewOnly(false);
+                        }}
                         className="w-full text-xs text-muted-foreground hover:text-foreground text-center py-1 mt-1 border-t border-border"
                       >
                         {t("common.clear")}
@@ -494,7 +514,14 @@ const Index = ({ demo = false }: { demo?: boolean }) => {
                 )}
               </div>
             ) : (
-              <p>{t("common.noResults", { query: search || (typeFilters.size > 0 ? [...typeFilters].map(entryTypeLabel).join(", ") : "") })}</p>
+              <p>
+                {t("common.noResults", {
+                  query: search || [
+                    ...[...typeFilters].map(entryTypeLabel),
+                    ...(reviewOnly ? [t("index.needsReview", { count: issues.size })] : []),
+                  ].join(", "),
+                })}
+              </p>
             )}
           </div>
         ) : sort === "alpha" && groups ? (
@@ -551,6 +578,7 @@ const Index = ({ demo = false }: { demo?: boolean }) => {
                           linkedWords={findLinkedWords(entry)}
                           startEditing={editingId === entry.id}
                           onEditingDone={() => setEditingId(null)}
+                          issues={issues.get(entry.id)}
                           disabled={isSaving}
                         />
                       </div>
@@ -576,6 +604,7 @@ const Index = ({ demo = false }: { demo?: boolean }) => {
                   linkedWords={findLinkedWords(entry)}
                   startEditing={editingId === entry.id}
                   onEditingDone={() => setEditingId(null)}
+                  issues={issues.get(entry.id)}
                   disabled={isSaving}
                 />
               </div>
