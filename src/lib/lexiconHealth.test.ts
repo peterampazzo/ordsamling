@@ -21,6 +21,7 @@ describe("findEntryIssues", () => {
     expect(findEntryIssues(entry({ danish: "synes", type: "verb", grammar: { present: "synes" } }))).toEqual([]);
     expect(findEntryIssues(entry({ danish: "skulle", type: "verb", grammar: { present: "skal", past: "skulle" } }))).toEqual([]);
     expect(findEntryIssues(entry({ danish: "sidde", type: "verb", translations: { it: "sedersi" } }))).toEqual([]);
+    expect(findEntryIssues(entry({ danish: "rejse sig", type: "verb", translations: { fr: "se lever", it: "alzarsi" } }))).toEqual([]);
     expect(findEntryIssues(entry({ danish: "glæde sig til", type: "verb", translations: { it: "non vedere l'ora di" } }))).toEqual([]);
     expect(findEntryIssues(entry({ danish: "forsinket", type: "adjective", grammar: { neuter: "forsinket", definite: "forsinkede" } }))).toEqual([]);
     expect(findEntryIssues(entry({ danish: "København", english: "Copenhagen", type: "noun" }))).toEqual([]);

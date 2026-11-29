@@ -24,7 +24,7 @@ const INFINITIVE_PATTERNS: Record<string, RegExp> = {
   // fare, sedersi, prendersela; "aver luogo"-style truncated forms
   it: /^(?:\S*(?:are|ere|ire|rre)|\S*(?:ar|er|ir|r)(?:si|ci|ne|sene|sela|la|lo|li|le|mi|ti|vi)|aver|esser|far)$/i,
   es: /^\S*(?:ar|er|ir)(?:se)?$/i,
-  fr: /^(?:se\s+|s')?\S*(?:er|ir|re|oir)$/i,
+  fr: /^\S*(?:er|ir|re|oir)$/i,
 };
 
 const SENTENCE_MIN_WORDS = 7;
@@ -79,7 +79,7 @@ export function findEntryIssues(entry: LexisEntry, adjectiveKeys: Set<string> = 
   if (entry.type === "verb") {
     for (const [code, value] of Object.entries(entry.translations ?? {})) {
       const pattern = INFINITIVE_PATTERNS[code];
-      const first = (value.split(/[,/;]/)[0] ?? "").trim().replace(/^(?:non|no|ne)\s+/i, "");
+      const first = (value.split(/[,/;]/)[0] ?? "").trim().replace(/^(?:(?:non|no|ne|se)\s+|s')/i, "");
       if (pattern && first && !pattern.test(firstWord(first))) {
         issues.push("translationNotVerb");
         break;
