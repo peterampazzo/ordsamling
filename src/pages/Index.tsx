@@ -104,9 +104,11 @@ const Index = ({ demo = false }: { demo?: boolean }) => {
 
   const filtered = useMemo(
     () => entries.filter(
-      (e) => (typeFilters.size === 0 || typeFilters.has(e.type)) && (!reviewOnly || issues.has(e.id)),
+      (e) =>
+        e.id === editingId ||
+        ((typeFilters.size === 0 || typeFilters.has(e.type)) && (!reviewOnly || issues.has(e.id))),
     ),
-    [entries, typeFilters, reviewOnly, issues],
+    [entries, typeFilters, reviewOnly, issues, editingId],
   );
   const activeFilterCount = typeFilters.size + (reviewOnly ? 1 : 0);
 
