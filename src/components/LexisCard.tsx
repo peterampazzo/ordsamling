@@ -17,11 +17,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Pencil, Trash2, Check, X, Link, ChevronDown, MoreVertical } from "lucide-react";
+import { Pencil, Trash2, Check, X, Link, ChevronDown, MoreVertical, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { LexisEntry } from "@/hooks/useLexicon";
 import { ENTRY_TYPES, entryTypeLabel, entryTypePillClass, pruneGrammar, displayDanish, displayEnglish, stripInfinitiveMarker, type EntryType } from "@/lib/lexicon";
 import { GrammarDisplay, GrammarFields } from "@/components/EntryGrammar";
+import type { EntryIssue } from "@/lib/lexiconHealth";
 import { t } from "@/i18n";
 import { useExtraLanguages } from "@/hooks/useVisibleLanguages";
 import { getLanguageLabel } from "@/lib/settings";
@@ -37,12 +38,14 @@ interface Props {
   startEditing?: boolean;
   onEditingDone?: () => void;
   disabled?: boolean;
+  /** Likely data problems to show on the card (see findLexiconIssues). */
+  issues?: EntryIssue[];
 }
 
 const SWIPE_PX = 72;
 const MOBILE_STRIP_W = "5.5rem";
 
-export function LexisCard({ entry, onUpdate, onDelete, linkedWords, startEditing = false, onEditingDone, disabled = false }: Props) {
+export function LexisCard({ entry, onUpdate, onDelete, linkedWords, startEditing = false, onEditingDone, disabled = false, issues }: Props) {
   const [editing, setEditing] = useState(startEditing);
   const [draft, setDraft] = useState(entry);
   const prevStartEditing = useRef(false);
@@ -333,12 +336,29 @@ export function LexisCard({ entry, onUpdate, onDelete, linkedWords, startEditing
               >
                 {entryTypeLabel(entry.type)}
               </span>
+              {issues && issues.length > 0 && (
+                <AlertTriangle
+                  className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400"
+                  aria-label={t("lexisCard.issuesLabel")}
+                  role="img"
+                />
+              )}
               <ChevronDown
                 className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open/detailsCard:rotate-180"
                 aria-hidden
               />
             </summary>
             <div className="border-t border-border bg-muted/15 px-3 py-2.5 space-y-3">
+              {issues && issues.length > 0 && (
+                <div className="rounded-md border border-amber-300/70 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-200">
+                  <p className="font-medium">{t("lexisCard.issuesLabel")}</p>
+                  <ul className="mt-0.5 list-disc pl-4">
+                    {issues.map((issue) => (
+                      <li key={issue}>{t(`health.${issue}`)}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <GrammarDisplay type={entry.type} grammar={entry.grammar} />
               {translationBlock && (
                 <div>

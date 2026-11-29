@@ -54,6 +54,16 @@ index:
   weekWords: "{count} new words this week"
   practiceNow: "Practice now"
   weekPractice: "This week's words"
+  needsReview: "Needs review ({count})"
+
+health:
+  capitalized: "Starts with a capital letter"
+  inflectedVerb: "Not in the infinitive (e.g. går → gå)"
+  inflectedAdjective: "Neuter form instead of the base form (e.g. vigtigt → vigtig)"
+  underscore: "Contains an underscore instead of a space"
+  perfectForm: "Perfect form uses the past tense (e.g. har svarede → har svaret)"
+  translationNotVerb: "Translation doesn't look like a verb"
+  sentence: "Whole sentence rather than a word or phrase"
 
 addEntry:
   title: "New word"
@@ -74,6 +84,7 @@ lexisCard:
   deleteDescription: "«{word}» will be permanently deleted. This cannot be undone."
   english: "English"
   italian: "Italiano"
+  issuesLabel: "Check this entry"
 
 grammar:
   sectionTitle: "Danish forms / inflections"

@@ -54,6 +54,16 @@ index:
   weekWords: "{count} nye ord denne uge"
   practiceNow: "Øv nu"
   weekPractice: "Ugens ord"
+  needsReview: "Skal tjekkes ({count})"
+
+health:
+  capitalized: "Starter med stort bogstav"
+  inflectedVerb: "Ikke i navneform (fx går → gå)"
+  inflectedAdjective: "Intetkønsform i stedet for grundform (fx vigtigt → vigtig)"
+  underscore: "Indeholder en understregning i stedet for et mellemrum"
+  perfectForm: "Førnutid bruger datid (fx har svarede → har svaret)"
+  translationNotVerb: "Oversættelsen ligner ikke et verbum"
+  sentence: "Hel sætning i stedet for et ord eller udtryk"
 
 addEntry:
   title: "Nyt ord"
@@ -74,6 +84,7 @@ lexisCard:
   deleteDescription: "«{word}» slettes permanent. Det kan ikke fortrydes."
   english: "English"
   italian: "Italiano"
+  issuesLabel: "Tjek dette opslag"
 
 grammar:
   sectionTitle: "Dansk bøjning / former"
