@@ -37,7 +37,7 @@ export interface SyncState {
   conflicts: SyncConflict[];
 }
 
-export type PullResult =
+type PullResult =
   | { ok: true; added: number; updated: number; removed: number }
   | { ok: false; reason: 'disabled' | 'no_spreadsheet' | 'session_expired' | 'conflict' | 'error' };
 

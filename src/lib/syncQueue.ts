@@ -12,7 +12,7 @@ export interface QueuedOperation extends DirtyOperation {
   baseline?: LexisEntry | SheetSettings | null;
 }
 
-export interface SyncBaseline {
+interface SyncBaseline {
   entries: Record<string, LexisEntry>;
   settings?: SheetSettings | null;
 }

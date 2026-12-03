@@ -11,8 +11,7 @@ import { useContext, useSyncExternalStore } from 'react';
 import { GoogleSheetsContext } from '@/lib/syncContext';
 
 export { detectConflict, mergeSheetsIntoLocal } from '@/lib/syncMerge';
-export type { MergeOptions } from '@/lib/syncMerge';
-export type { SyncState, PullResult } from '@/services/SyncEngine';
+export type { SyncState } from '@/services/SyncEngine';
 
 export function useGoogleSheets() {
   const engine = useContext(GoogleSheetsContext);

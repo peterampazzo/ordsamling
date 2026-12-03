@@ -7,10 +7,10 @@
 // Types
 // ---------------------------------------------------------------------------
 
-export type StorageSource = 'local' | 'google_sheets';
+type StorageSource = 'local' | 'google_sheets';
 
 /** Persisted at key 'ordsamling-storage-config' */
-export interface StorageConfig {
+interface StorageConfig {
   storageSource: StorageSource;
   spreadsheetId: string | null;
   connectedEmail: string | null;
@@ -21,7 +21,7 @@ export interface StorageConfig {
 export type GeminiModel = string;
 
 /** Persisted at key 'ordsamling-ai-config' */
-export interface AiConfig {
+interface AiConfig {
   geminiApiKey: string;
   geminiModel: GeminiModel;
 }

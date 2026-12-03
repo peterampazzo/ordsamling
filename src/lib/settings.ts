@@ -14,10 +14,9 @@ import { getAiConfig, setAiConfig, type GeminiModel } from './storageConfig';
 
 /** Core languages are baked into the entry shape and always active. */
 export const CORE_LANGUAGES = ["danish", "english"] as const;
-export type CoreLanguage = (typeof CORE_LANGUAGES)[number];
 
 /** Extra optional languages, identified by ISO 639-1 code. */
-export interface ExtraLanguage {
+interface ExtraLanguage {
   code: string;
   /** Native or commonly-used label, shown in UI. */
   label: string;
