@@ -16,7 +16,7 @@ export interface EntryGrammar {
   superlative?: string;
 }
 
-export const GRAMMAR_KEYS = [
+const GRAMMAR_KEYS = [
   "article",
   "singularDefinite",
   "pluralIndefinite",
@@ -31,20 +31,12 @@ export const GRAMMAR_KEYS = [
   "superlative",
 ] as const satisfies readonly (keyof EntryGrammar)[];
 
-export type GrammarKey = (typeof GRAMMAR_KEYS)[number];
+type GrammarKey = (typeof GRAMMAR_KEYS)[number];
 
 export const ENTRY_TYPES: readonly EntryType[] = ["word", "noun", "verb", "adjective", "expression"] as const;
 
 /** Types treated as single lexical units when linking words inside expressions. */
 export const WORD_LIKE_TYPES: ReadonlySet<EntryType> = new Set(["word", "noun", "verb", "adjective"]);
-
-export const TYPE_SORT_ORDER: Record<EntryType, number> = {
-  word: 0,
-  noun: 1,
-  verb: 2,
-  adjective: 3,
-  expression: 4,
-};
 
 export function entryTypeLabel(type: EntryType): string {
   const labels: Record<EntryType, string> = {
@@ -114,11 +106,6 @@ export interface LexisEntry {
 }
 
 export type LexisEntryInput = Omit<LexisEntry, "id" | "createdAt" | "updatedAt">;
-
-/** Read a translation safely (returns empty string when missing). */
-export function getTranslation(entry: Pick<LexisEntry, "translations">, code: string): string {
-  return entry.translations?.[code] ?? "";
-}
 
 /** Normalize a translations map: trim, drop empty/non-string. */
 export function normalizeTranslations(value: unknown): Record<string, string> | undefined {
@@ -195,7 +182,7 @@ export function stripInfinitiveMarker(value: string, lang: "da" | "en" = "da"): 
  * Format a verb root for display by prepending the infinitive marker
  * ("at " for Danish, "to " for English). Returns empty string for empty input.
  */
-export function formatInfinitive(value: string, lang: "da" | "en" = "da"): string {
+function formatInfinitive(value: string, lang: "da" | "en" = "da"): string {
   const stripped = stripInfinitiveMarker(value, lang);
   if (!stripped) return "";
   return `${lang === "da" ? "at" : "to"} ${stripped}`;

@@ -9,16 +9,6 @@ export type EntryIssue =
   | "translationNotVerb"
   | "sentence";
 
-export const ENTRY_ISSUES: readonly EntryIssue[] = [
-  "capitalized",
-  "inflectedVerb",
-  "inflectedAdjective",
-  "underscore",
-  "perfectForm",
-  "translationNotVerb",
-  "sentence",
-] as const;
-
 /** Infinitive endings per extra language; languages not listed are not checked. */
 const INFINITIVE_PATTERNS: Record<string, RegExp> = {
   // fare, sedersi, prendersela; "aver luogo"-style truncated forms
