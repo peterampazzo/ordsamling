@@ -43,7 +43,6 @@ export interface DirtyOperation {
 
 const STORAGE_CONFIG_KEY = 'ordsamling-storage-config';
 const AI_CONFIG_KEY = 'ordsamling-ai-config';
-const DIRTY_QUEUE_KEY = 'ordsamling-dirty-queue';
 
 // ---------------------------------------------------------------------------
 // StorageConfig accessors
@@ -94,30 +93,6 @@ export function getAiConfig(): AiConfig {
 export function setAiConfig(config: AiConfig): void {
   try {
     localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(config));
-  } catch {
-    // Silently ignore write failures
-  }
-}
-
-// ---------------------------------------------------------------------------
-// DirtyQueue accessors
-// ---------------------------------------------------------------------------
-
-export function getDirtyQueue(): DirtyOperation[] {
-  try {
-    const raw = localStorage.getItem(DIRTY_QUEUE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed as DirtyOperation[];
-  } catch {
-    return [];
-  }
-}
-
-export function setDirtyQueue(queue: DirtyOperation[]): void {
-  try {
-    localStorage.setItem(DIRTY_QUEUE_KEY, JSON.stringify(queue));
   } catch {
     // Silently ignore write failures
   }
