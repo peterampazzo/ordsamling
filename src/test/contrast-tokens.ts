@@ -13,7 +13,7 @@
  *   "placeholder"  — placeholder text (same threshold as muted)
  */
 
-export interface ContrastTokenPair {
+interface ContrastTokenPair {
   /** Human-readable description, e.g. "foreground on background (light)" */
   name: string;
   /** HSL string without the hsl() wrapper, e.g. "220 40% 13%" */
