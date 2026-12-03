@@ -74,8 +74,7 @@
     "recharts": "^2.15.4",
     "sonner": "^1.7.4",
     "tailwind-merge": "^2.6.0",
-    "vaul": "^0.9.9",
-    "zod": "^3.25.76"
+    "vaul": "^0.9.9"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.3",
@@ -83,7 +82,6 @@
     "@eslint/js": "^9.32.0",
     "@modyfi/vite-plugin-yaml": "1.1.1",
     "@playwright/test": "^1.57.0",
-    "@tailwindcss/typography": "^0.5.16",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.0.0",
     "@testing-library/user-event": "^14.6.1",
