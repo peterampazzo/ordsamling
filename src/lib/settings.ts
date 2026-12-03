@@ -147,7 +147,6 @@ export function resetAllLocalData(): void {
     if (prefixes.some((p) => k.startsWith(p))) toRemove.push(k);
   }
   toRemove.forEach((k) => localStorage.removeItem(k));
-  sessionStorage.removeItem("ordsamling-demo-route");
 }
 
 /* ---------- Gemini AI config helpers ---------- */

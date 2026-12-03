@@ -1,32 +1,9 @@
 import type { LexisEntry } from "@/lib/lexicon";
 
-/**
- * Demo mode is now activated by visiting the /demo route.
- *
- * To keep the user's real data at /app safe, demo entries live in a SEPARATE
- * localStorage key. The current "active" storage key is resolved by reading
- * a sessionStorage flag — set when /demo loads and cleared when the user
- * exits the demo.
- */
-
-const DEMO_FLAG_KEY = "ordsamling-demo-route";
 const REAL_STORAGE_KEY = "lexikon-entries";
 const DEMO_STORAGE_KEY = "lexikon-entries-demo";
 
 export { REAL_STORAGE_KEY, DEMO_STORAGE_KEY };
-
-export function isDemoMode(): boolean {
-  try {
-    return sessionStorage.getItem(DEMO_FLAG_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-/** Currently-active entries storage key (real or demo). */
-export function getEntriesStorageKey(): string {
-  return isDemoMode() ? DEMO_STORAGE_KEY : REAL_STORAGE_KEY;
-}
 
 /** Seed the demo storage with sample entries (idempotent). */
 export function seedDemoEntries(): void {
@@ -34,31 +11,6 @@ export function seedDemoEntries(): void {
   if (!existing || JSON.parse(existing).length === 0) {
     localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(DEMO_ENTRIES));
   }
-}
-
-/** Activate demo mode and seed the demo storage with sample entries (idempotent). */
-export function activateDemo(): void {
-  try {
-    sessionStorage.setItem(DEMO_FLAG_KEY, "1");
-  } catch {
-    /* ignore */
-  }
-  seedDemoEntries();
-  window.dispatchEvent(new CustomEvent("ordsamling:demo-changed"));
-}
-
-/**
- * Disable demo mode. Real user data is untouched.
- * Demo entries are kept in their own localStorage key so re-entering /demo
- * is instant; they're harmless and re-seeded on activate anyway.
- */
-export function deactivateDemo(): void {
-  try {
-    sessionStorage.removeItem(DEMO_FLAG_KEY);
-  } catch {
-    /* ignore */
-  }
-  window.dispatchEvent(new CustomEvent("ordsamling:demo-changed"));
 }
 
 const now = Date.now();
