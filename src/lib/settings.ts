@@ -73,10 +73,6 @@ export function setExtraLanguages(codes: string[], notify = true): void | Promis
   if (notify) window.dispatchEvent(new CustomEvent("ordsamling:settings-dirty", { detail: { extraLanguages: safe } }));
 }
 
-export function isExtraLanguageEnabled(code: string): boolean {
-  return getExtraLanguages().includes(code);
-}
-
 /* ---------- Data tools ---------- */
 
 export function exportEntriesAsJson(entries: LexisEntry[]): void {
