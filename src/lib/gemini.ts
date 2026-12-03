@@ -587,64 +587,6 @@ export async function retryFailedChunks(
   return { entries, failedChunks: stillFailed };
 }
 
-export async function processDocumentChunked(
-  words: string[],
-  languages: string[],
-  existingWords: string[] = [],
-  optionsOrOnProgress?:
-    | ProcessDocumentOptions
-    | ((progress: { completed: number; total: number }) => void),
-): Promise<LexisEntryInput[]> {
-  const options: ProcessDocumentOptions =
-    typeof optionsOrOnProgress === "function"
-      ? { onProgress: optionsOrOnProgress }
-      : optionsOrOnProgress ?? {};
-  const { onProgress, onChunk, signal } = options;
-
-  const existingSet = new Set(existingWords.map((w) => w.toLowerCase()));
-  const cleaned = Array.from(
-    new Set(
-      words
-        .map((w) => w.trim().toLowerCase())
-        .filter((w) => w.length > 0 && !existingSet.has(w)),
-    ),
-  );
-
-  if (cleaned.length === 0) {
-    onProgress?.({ completed: 1, total: 1 });
-    return [];
-  }
-
-  const totalChunks = Math.ceil(cleaned.length / WORDS_PER_CHUNK);
-  onProgress?.({ completed: 0, total: totalChunks });
-
-  const entries: LexisEntryInput[] = [];
-  for (let i = 0; i < cleaned.length; i += WORDS_PER_CHUNK) {
-    throwIfAborted(signal);
-    const chunkIndex = Math.floor(i / WORDS_PER_CHUNK);
-    const chunk = cleaned.slice(i, i + WORDS_PER_CHUNK);
-    try {
-      const chunkEntries = await processWordChunk(chunk, languages, signal);
-      entries.push(...chunkEntries);
-      onChunk?.({ index: chunkIndex, total: totalChunks, status: "ok", entries: chunkEntries });
-    } catch (err) {
-      if (
-        err instanceof GeminiKeyMissingError ||
-        err instanceof GeminiKeyInvalidError ||
-        err instanceof GeminiRateLimitError || err instanceof ProcessingCancelledError
-      ) throw err;
-      onChunk?.({
-        index: chunkIndex,
-        total: totalChunks,
-        status: "error",
-        error: err instanceof Error ? err.message : String(err),
-      });
-    }
-    onProgress?.({ completed: chunkIndex + 1, total: totalChunks });
-  }
-  return entries;
-}
-
 // ---------------------------------------------------------------------------
 // Direct document processing (single-step extraction)
 // ---------------------------------------------------------------------------
