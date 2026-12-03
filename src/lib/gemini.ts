@@ -214,7 +214,7 @@ export async function validateGeminiKey(): Promise<"valid" | "invalid" | "missin
 // Distractor generation
 // ---------------------------------------------------------------------------
 
-export interface DistractorRequest {
+interface DistractorRequest {
   correctAnswer: string;
   questionType: "translate" | "conjugation" | "noun_form" | "fill_blank";
   entryType: "word" | "expression" | "noun" | "verb" | "adjective";
@@ -437,7 +437,7 @@ Examples:
   });
 }
 
-export interface FailedChunk {
+interface FailedChunk {
   /** 0-based index of the chunk within the original sequence. */
   index: number;
   /** Words sent to the AI for this chunk. */
@@ -446,7 +446,7 @@ export interface FailedChunk {
   error: string;
 }
 
-export interface ChunkProgress {
+interface ChunkProgress {
   index: number;
   total: number;
   status: "ok" | "error";
@@ -454,7 +454,7 @@ export interface ChunkProgress {
   error?: string;
 }
 
-export interface ProcessDocumentResult {
+interface ProcessDocumentResult {
   entries: LexisEntryInput[];
   totalExtracted: number;
   newWords: number;
@@ -467,7 +467,7 @@ export interface ProcessDocumentResult {
   failedChunks?: FailedChunk[];
 }
 
-export interface ProcessDocumentOptions {
+interface ProcessDocumentOptions {
   onProgress?: (progress: { completed: number; total: number }) => void;
   onChunk?: (chunk: ChunkProgress) => void;
   signal?: AbortSignal;
@@ -957,7 +957,7 @@ Return ONLY the JSON object, no markdown, no explanation.`;
 // Verb-form helper (Sparkles button inside GrammarFields for type="verb")
 // ---------------------------------------------------------------------------
 
-export interface VerbForms {
+interface VerbForms {
   present: string;
   past: string;
   perfect: string;
