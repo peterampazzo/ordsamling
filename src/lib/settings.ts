@@ -44,10 +44,6 @@ export function getLanguageLabel(code: string): string {
 }
 
 const EXTRA_LANGS_KEY = "ordsamling-extra-languages";
-const AI_PROVIDER_KEY = "ordsamling-ai-provider";
-const AI_KEY_KEY = "ordsamling-ai-key";
-
-export type AiProvider = "cloudflare" | "openai" | "";
 
 /** Codes of currently-enabled extra languages, in user-defined order. */
 export function getExtraLanguages(): string[] {
@@ -80,26 +76,6 @@ export function setExtraLanguages(codes: string[], notify = true): void | Promis
 
 export function isExtraLanguageEnabled(code: string): boolean {
   return getExtraLanguages().includes(code);
-}
-
-export function getAiProvider(): AiProvider {
-  const v = localStorage.getItem(AI_PROVIDER_KEY) ?? "";
-  if (v === "openai" || v === "cloudflare") return v;
-  return "";
-}
-
-export function setAiProvider(p: AiProvider): void {
-  if (p) localStorage.setItem(AI_PROVIDER_KEY, p);
-  else localStorage.removeItem(AI_PROVIDER_KEY);
-}
-
-export function getAiKey(): string {
-  return localStorage.getItem(AI_KEY_KEY) ?? "";
-}
-
-export function setAiKey(key: string): void {
-  if (key) localStorage.setItem(AI_KEY_KEY, key);
-  else localStorage.removeItem(AI_KEY_KEY);
 }
 
 /* ---------- Data tools ---------- */
