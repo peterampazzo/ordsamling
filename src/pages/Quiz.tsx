@@ -180,7 +180,7 @@ const Quiz = () => {
   const total = questions.length;
   const progress = total > 0 ? ((currentIdx + (showResult ? 1 : 0)) / total) * 100 : 0;
   const timerMax = TIMER_SECONDS[difficulty];
-  const timerPct = timerMax > 0 ? (timeLeft / timerMax) * 100 : 100;
+  const timerPct = (timeLeft / timerMax) * 100;
 
   const eligibleCount = useMemo(() => {
     return allEntries.filter((e) => isValid(e.danish) && isValid(e.english)).length;
