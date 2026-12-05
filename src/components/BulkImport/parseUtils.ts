@@ -13,7 +13,7 @@ import type { ParsedRow } from './types';
 // CSV parsing
 // ---------------------------------------------------------------------------
 
-export function splitCsvLine(line: string): string[] {
+function splitCsvLine(line: string): string[] {
   const fields: string[] = [];
   let current = '';
   let inQuotes = false;
@@ -38,14 +38,14 @@ export function splitCsvLine(line: string): string[] {
   return fields;
 }
 
-export function detectDelimiter(text: string): 'tab' | 'comma' {
+function detectDelimiter(text: string): 'tab' | 'comma' {
   const firstLine = text.split('\n')[0] || '';
   const tabCount = (firstLine.match(/\t/g) || []).length;
   const commaCount = (firstLine.match(/,/g) || []).length;
   return tabCount >= commaCount ? 'tab' : 'comma';
 }
 
-export function splitLine(line: string, delimiter: 'tab' | 'comma'): string[] {
+function splitLine(line: string, delimiter: 'tab' | 'comma'): string[] {
   if (delimiter === 'tab') {
     return line.split('\t').map((f) => f.trim());
   }
@@ -56,14 +56,14 @@ export function splitLine(line: string, delimiter: 'tab' | 'comma'): string[] {
 // Column mapping
 // ---------------------------------------------------------------------------
 
-export const KNOWN_COLUMNS = [
+const KNOWN_COLUMNS = [
   'danish', 'english', 'type', 'notes',
   'article', 'singularDefinite', 'pluralIndefinite', 'pluralDefinite',
   'present', 'past', 'perfect',
   'neuter', 'definite', 'plural', 'comparative', 'superlative',
 ] as const;
 
-export type KnownColumn = (typeof KNOWN_COLUMNS)[number];
+type KnownColumn = (typeof KNOWN_COLUMNS)[number];
 
 /** Returns either a known column key, a `translations.<code>` key, or null. */
 export function normalizeHeader(raw: string): KnownColumn | `translations.${string}` | null {
@@ -156,7 +156,7 @@ function normalizeJsonValue(value: unknown): string {
 // JSON / JSONL parsing
 // ---------------------------------------------------------------------------
 
-export function parseJsonObjects(items: unknown[]): { rows: ParsedRow[]; headers: string[] } {
+function parseJsonObjects(items: unknown[]): { rows: ParsedRow[]; headers: string[] } {
   const rows: ParsedRow[] = [];
   const headerSet = new Set<string>();
   const grammarKeys = [
@@ -263,7 +263,7 @@ export function parseJsonObjects(items: unknown[]): { rows: ParsedRow[]; headers
 // CSV parsing
 // ---------------------------------------------------------------------------
 
-export function parseRows(text: string): { rows: ParsedRow[]; headers: string[] } {
+function parseRows(text: string): { rows: ParsedRow[]; headers: string[] } {
   const lines = text
     .split('\n')
     .map((l) => l.replace(/\r$/, ''))

@@ -14,9 +14,9 @@ import {
 import { DEMO_STORAGE_KEY, REAL_STORAGE_KEY } from "@/lib/demo";
 import { useGoogleSheets } from "@/hooks/useGoogleSheets";
 
-export type { EntryGrammar, EntryType, LexisEntry } from "@/lib/lexicon";
+export type { EntryType, LexisEntry } from "@/lib/lexicon";
 
-export const ENTRIES_QUERY_KEY = ["entries"];
+const ENTRIES_QUERY_KEY = ["entries"];
 
 function normalizeEntry(entry: Partial<LexisEntry> & { italian?: unknown }): LexisEntry {
   // Migrate legacy `italian` field → translations.it

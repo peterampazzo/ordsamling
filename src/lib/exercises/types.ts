@@ -47,7 +47,7 @@ export interface QuizQuestion {
 }
 
 /** Prefix used for ids of generated (non-vocabulary) questions. */
-export const GENERATED_ID_PREFIX = "gen:";
+const GENERATED_ID_PREFIX = "gen:";
 
 export function isGeneratedEntryId(id: string): boolean {
   return id.startsWith(GENERATED_ID_PREFIX);

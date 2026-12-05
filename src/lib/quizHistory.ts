@@ -300,7 +300,7 @@ export function loadBoxStates(): Map<string, BoxState> {
   }
 }
 
-export function saveBoxStates(states: ReadonlyMap<string, BoxState>): void {
+function saveBoxStates(states: ReadonlyMap<string, BoxState>): void {
   try {
     localStorage.setItem(BOX_STORAGE_KEY, JSON.stringify([...states.values()]));
   } catch {

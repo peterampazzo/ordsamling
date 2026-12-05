@@ -38,7 +38,7 @@ export function dedupeEntries(entries: LexisEntry[]): LexisEntry[] {
   return [...result.values()];
 }
 
-export interface MergeOptions {
+interface MergeOptions {
   pendingIds?: ReadonlySet<string>;
   deleteMissing?: boolean;
 }

@@ -30,7 +30,7 @@ export class AccountSwitchRequired extends Error {
  * Returns the first matching file's id, or null if none found.
  * Throws on non-2xx response.
  */
-export async function findExistingSpreadsheet(accessToken: string): Promise<string | null> {
+async function findExistingSpreadsheet(accessToken: string): Promise<string | null> {
   const url =
     "https://www.googleapis.com/drive/v3/files" +
     "?q=name%3D'Ordsamling+Data'+and+mimeType%3D'application%2Fvnd.google-apps.spreadsheet'+and+trashed%3Dfalse" +

@@ -3,7 +3,7 @@ import type { QuizQuestion } from '@/lib/exercises/types';
 import { isGeneratedEntryId } from '@/lib/exercises/types';
 import { recordReview, type QuizAnswerRecord } from '@/lib/quizHistory';
 
-export interface QuizSessionState {
+interface QuizSessionState {
   id: string;
   phase: 'setup' | 'playing' | 'result';
   questions: QuizQuestion[];
@@ -26,12 +26,12 @@ type Action =
   | { type: 'questions'; questions: QuizQuestion[] }
   | { type: 'phase'; phase: QuizSessionState['phase'] };
 
-export const initialQuizSession: QuizSessionState = {
+const initialQuizSession: QuizSessionState = {
   id: '', phase: 'setup', questions: [], currentIdx: 0, score: 0,
   answered: null, typedAnswer: '', showResult: false, timeLeft: 0, timerActive: false, answers: [],
 };
 
-export function quizSessionReducer(state: QuizSessionState, action: Action): QuizSessionState {
+function quizSessionReducer(state: QuizSessionState, action: Action): QuizSessionState {
   switch (action.type) {
     case 'start':
       return { ...initialQuizSession, id: action.id, phase: 'playing', questions: action.questions, timeLeft: action.seconds, timerActive: true };

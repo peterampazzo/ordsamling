@@ -22,9 +22,6 @@ const TENS: Record<number, string> = {
   90: "halvfems",
 };
 
-/** The vigesimal tens that trip learners up. */
-export const TRICKY_TENS = [50, 60, 70, 80, 90] as const;
-
 function below100(n: number): string {
   if (n < 20) return UNITS[n];
   const tens = Math.floor(n / 10) * 10;
@@ -53,7 +50,7 @@ export function compactDanishNumber(n: number): string {
 }
 
 /** All accepted spellings of a number, as a comma-separated answer string. */
-export function numberAnswer(n: number): string {
+function numberAnswer(n: number): string {
   const spaced = numberToDanish(n);
   const compact = compactDanishNumber(n);
   const forms = spaced === compact ? [spaced] : [spaced, compact];
@@ -104,18 +101,18 @@ const HOUR_WORDS = [
   "tolv", "et", "to", "tre", "fire", "fem", "seks", "syv", "otte", "ni", "ti", "elleve",
 ];
 
-export const MONTHS_DA = [
+const MONTHS_DA = [
   "januar", "februar", "marts", "april", "maj", "juni",
   "juli", "august", "september", "oktober", "november", "december",
 ];
 
-export const MONTHS_EN = [
+const MONTHS_EN = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
 ];
 
-export const WEEKDAYS_DA = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
-export const WEEKDAYS_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const WEEKDAYS_DA = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
+const WEEKDAYS_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 function hourWord(hour24: number): string {
   return HOUR_WORDS[hour24 % 12];

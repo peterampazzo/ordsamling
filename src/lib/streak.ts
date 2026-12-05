@@ -139,7 +139,7 @@ function startOfWeek(ts: number): number {
   return d.getTime();
 }
 
-export interface WeeklyPoint {
+interface WeeklyPoint {
   weekStart: number;
   label: string; // ISO date YYYY-MM-DD of the Monday
   value: number;
@@ -209,7 +209,7 @@ function bucketByWeek<T>(
 // Time-to-mastery
 // ---------------------------------------------------------------------------
 
-export interface MasteryStats {
+interface MasteryStats {
   masteredCount: number;
   averageDays: number | null;
 }

@@ -12,12 +12,7 @@ export interface GeminiModelInfo {
   displayName?: string;
 }
 
-let cachedModels: Map<string, GeminiModelInfo[]> = new Map();
-
-/** Clear the model cache (call when the API key changes). */
-export function clearModelCache(): void {
-  cachedModels = new Map();
-}
+const cachedModels = new Map<string, GeminiModelInfo[]>();
 
 /**
  * Fetch available text-generation Gemini models for the given API key.

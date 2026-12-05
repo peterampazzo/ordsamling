@@ -1,4 +1,4 @@
-import type { LexisEntry, LexisEntryInput, EntryType } from "@/lib/lexicon";
+import type { LexisEntry, LexisEntryInput } from "@/lib/lexicon";
 
 // ============================================================================
 // BYOK Workflow State
@@ -21,28 +21,6 @@ export interface StructuredImportState {
   rawInput: string;
   fileFormat: "csv" | "json" | "jsonl" | null;
   columnMapping: Map<string, string>;
-}
-
-// ============================================================================
-// Shared Review State
-// ============================================================================
-
-export interface ReviewState {
-  parsedRows: ParsedRow[];
-  selectedRows: Set<number>;
-  importStatus: ImportStatus;
-  results: RowResult[];
-}
-
-// ============================================================================
-// Processing State (for direct API calls)
-// ============================================================================
-
-export interface ProcessingState {
-  isProcessing: boolean;
-  progress: { completed: number; total: number } | null;
-  error: string | null;
-  abortController: AbortController | null;
 }
 
 // ============================================================================
@@ -101,17 +79,6 @@ export interface UnifiedReviewSectionProps {
   onViewLexicon?: () => void;
 }
 
-export interface ProcessingIndicatorProps {
-  progress: { completed: number; total: number };
-  onCancel: () => void;
-}
-
-export interface PromptPreviewDialogProps {
-  prompt: string;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-}
-
 // ============================================================================
 // Data Model Interfaces
 // ============================================================================
@@ -137,4 +104,4 @@ export type ImportStatus = "idle" | "parsed" | "importing" | "done";
 // Re-export types from lexicon for convenience
 // ============================================================================
 
-export type { LexisEntry, LexisEntryInput, EntryType };
+export type { LexisEntry, LexisEntryInput };

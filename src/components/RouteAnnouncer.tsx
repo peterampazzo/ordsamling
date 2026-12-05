@@ -32,5 +32,3 @@ export function RouteAnnouncer() {
     />
   );
 }
-
-export default RouteAnnouncer;

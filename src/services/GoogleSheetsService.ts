@@ -19,7 +19,7 @@ import { dedupeEntries } from '@/lib/syncMerge';
 const SHEETS_BASE = 'https://sheets.googleapis.com/v4/spreadsheets';
 
 // ---------------------------------------------------------------------------
-// withRetry helper (exported)
+// withRetry helper
 // ---------------------------------------------------------------------------
 
 /**
@@ -27,7 +27,7 @@ const SHEETS_BASE = 'https://sheets.googleapis.com/v4/spreadsheets';
  * Uses exponential backoff with random jitter: 100ms, 200ms, 400ms + 0-50ms jitter.
  * Any non-429 error is re-thrown immediately.
  */
-export async function withRetry<T>(fn: () => Promise<T>, maxAttempts = 3): Promise<T> {
+async function withRetry<T>(fn: () => Promise<T>, maxAttempts = 3): Promise<T> {
   let attempt = 0;
   while (true) {
     try {
@@ -256,7 +256,7 @@ function deserializeQuizHistoryRow(row: string[]): QuizSessionRecord | null {
   };
 }
 
-export interface LexiconSnapshot {
+interface LexiconSnapshot {
   rows: string[][];
   entries: LexisEntry[];
 }
@@ -641,5 +641,3 @@ export class GoogleSheetsService {
 export { serializeLexiconRow, deserializeLexiconRow };
 export { serializeQuizHistoryRow, deserializeQuizHistoryRow };
 export { serializeStreakEventRow };
-
-export default GoogleSheetsService;

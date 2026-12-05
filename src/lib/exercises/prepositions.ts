@@ -10,9 +10,9 @@ export const PREPOSITIONS = [
   "i", "på", "til", "for", "med", "af", "om", "ved", "fra", "efter", "over", "under",
 ] as const;
 
-export type Preposition = (typeof PREPOSITIONS)[number];
+type Preposition = (typeof PREPOSITIONS)[number];
 
-export interface PrepositionItem {
+interface PrepositionItem {
   /** Danish sentence containing exactly one "___" blank. */
   sentence: string;
   answer: Preposition;
@@ -119,7 +119,7 @@ function distractorsFor(answer: Preposition): Preposition[] {
   return shuffle(PREPOSITIONS.filter((p) => p !== answer)).slice(0, 3);
 }
 
-export function prepositionQuestion(item: PrepositionItem, index: number): QuizQuestion {
+function prepositionQuestion(item: PrepositionItem, index: number): QuizQuestion {
   return {
     entry: syntheticEntry(`prep-${index}`, item.sentence, item.gloss),
     prompt: item.sentence,
@@ -154,7 +154,7 @@ function cleanArticle(value: string | undefined): "en" | "et" | null {
 }
 
 /** en/et and definite-form drills built from the user's noun entries. */
-export function buildArticleQuestions(entries: readonly LexisEntry[], count: number): QuizQuestion[] {
+function buildArticleQuestions(entries: readonly LexisEntry[], count: number): QuizQuestion[] {
   const nouns = entries.filter((e) => e.type === "noun");
   const out: QuizQuestion[] = [];
 
