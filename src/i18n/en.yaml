@@ -107,6 +107,7 @@ quiz:
   correctCount: "{count} correct"
   yourAnswers: "Your answers"
   correctAnswer: "Correct answer"
+  checkAnswer: "Check answer"
   timerExpired: "Time's up!"
   fillWord: "Fill in the word"
   context: "Context"

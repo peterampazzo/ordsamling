@@ -582,7 +582,7 @@ const Quiz = () => {
 
   /* ---- Playing screen ---- */
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-dvh bg-background flex flex-col">
       <PageHeader
         srHeading={t("quiz.title")}
         actions={
@@ -593,65 +593,51 @@ const Quiz = () => {
               </span>
             )}
             <span className="text-sm font-medium text-foreground tabular-nums">{currentIdx + 1} / {total}</span>
-            <div className={cn(
-              "flex items-center gap-1 text-sm font-mono tabular-nums transition-colors ml-2",
-              timeLeft <= 5 && !showResult ? "text-destructive animate-pulse" : "text-muted-foreground",
-            )}>
-              <Timer className="h-4 w-4" />
-              <span>{timeLeft}s</span>
-            </div>
             <span className="text-sm text-muted-foreground tabular-nums ml-2">{t("quiz.correctCount", { count: score })}</span>
           </>
         }
         subRow={
-          <div className="space-y-2">
-            <div className="flex items-center">
-              <span className={cn(
-                "text-[10px] uppercase px-1.5 py-0.5 rounded font-medium bg-muted text-muted-foreground",
-              )}>
-                {current?.direction.fromLabel} → {current?.direction.toLabel}
-              </span>
-            </div>
-            <Progress value={progress} className="h-1.5" />
-            <div className="h-1 rounded-full bg-muted overflow-hidden">
-              <div
-                className={cn(
-                  "h-full rounded-full transition-all duration-1000 ease-linear",
-                  timerPct > 33 ? "bg-primary" : timerPct > 15 ? "bg-[hsl(var(--warning))]" : "bg-destructive",
-                )}
-                style={{ width: `${timerPct}%` }}
-              />
-            </div>
-          </div>
+          <Progress value={progress} aria-label={t("quiz.title")} className="h-1" />
         }
       />
 
-      <main id="main" className="flex-1 flex items-center justify-center px-4 py-8">
+      <main id="main" className="flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:py-10">
         {current && (
-          <div className="max-w-md w-full space-y-8">
+          <div className="mx-auto w-full max-w-3xl space-y-5 sm:space-y-6">
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <span className="font-medium text-muted-foreground">
+                {current.direction.fromLabel} → {current.direction.toLabel}
+              </span>
+              <div className={cn(
+                "flex items-center gap-1.5 font-mono tabular-nums transition-colors motion-reduce:transition-none",
+                timeLeft <= 5 && !showResult ? "text-destructive animate-pulse motion-reduce:animate-none" : "text-muted-foreground",
+              )}>
+                <Timer className="h-4 w-4" aria-hidden="true" />
+                <span>{timeLeft}s</span>
+              </div>
+            </div>
             {/* Question prompt */}
-            <div className="text-center space-y-2">
+            <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+            <div className="space-y-3 p-5 sm:p-8 break-words">
               {current.hint ? (
                 <>
                   <p className="text-xs uppercase tracking-wider text-muted-foreground">{questionTypeBadge(current.questionType)}</p>
                   <p className="text-sm text-muted-foreground">{current.hint}</p>
-                  <p className={cn("font-bold text-foreground", monoPrompt ? "text-2xl sm:text-3xl font-mono tracking-[0.25em]" : "text-xl sm:text-2xl leading-snug")}>{current.prompt}</p>
+                  <h2 className={cn("text-foreground", monoPrompt ? "text-2xl sm:text-3xl font-mono tracking-[0.12em] sm:tracking-[0.25em]" : "text-2xl sm:text-3xl leading-snug")}>{current.prompt}</h2>
                 </>
               ) : currentDisplayMode === "completion" && current.masked ? (
                 <>
                   <p className="text-xs uppercase tracking-wider text-muted-foreground">{t("quiz.fillWord")}</p>
                   <p className="text-sm text-muted-foreground">{current.prompt} ({current.direction.fromLabel})</p>
-                  <p className="text-2xl sm:text-3xl font-bold text-foreground font-mono tracking-[0.25em]">{current.masked}</p>
+                  <h2 className="text-2xl sm:text-3xl text-foreground font-mono tracking-[0.12em] sm:tracking-[0.25em]">{current.masked}</h2>
                 </>
               ) : (
                 <>
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground">{current.direction.fromLabel}</p>
-                  <p className="text-2xl sm:text-3xl font-bold text-foreground">{current.prompt}</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground">{t("quiz.writeTranslation", { lang: current.direction.toLabel.toLowerCase() })}</p>
+                  <h2 className="text-3xl sm:text-4xl leading-snug text-foreground">{current.prompt}</h2>
                   {isValid(current.entry.notes) ? (
                     <p className="text-xs text-muted-foreground italic">{t("quiz.context")}: {current.entry.notes}</p>
-                  ) : (
-                    <p className="text-xs text-muted-foreground">({entryTypeLabel(current.entry.type)})</p>
-                  )}
+                  ) : null}
                 </>
               )}
               {!isGeneratedEntryId(current.entry.id) && (
@@ -660,23 +646,33 @@ const Quiz = () => {
                 </span>
               )}
             </div>
+            <div className="h-1 bg-muted" aria-hidden="true">
+              <div
+                className={cn(
+                  "h-full transition-all duration-1000 ease-linear motion-reduce:transition-none",
+                  timerPct > 33 ? "bg-primary" : timerPct > 15 ? "bg-[hsl(var(--warning))]" : "bg-destructive",
+                )}
+                style={{ width: `${timerPct}%` }}
+              />
+            </div>
+            </div>
 
 
             {/* Answer area */}
             {effectiveMode === "choice" ? (
-              <div className="grid grid-cols-1 gap-2.5">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {current.options.filter(isValid).map((opt, i) => {
                   const isThis = answered === opt;
                   const isRight = matchesAnswer(opt, current.answer);
                   let cls = "bg-card text-foreground border-border hover:border-primary/40";
                   if (showResult) {
                     if (isRight) cls = "bg-primary/10 text-primary border-primary ring-1 ring-primary/30";
-                    else if (isThis && !isRight) cls = "bg-destructive/10 text-destructive border-destructive";
-                    else cls = "bg-muted/50 text-muted-foreground border-border opacity-60";
+                    else if (isThis && !isRight) cls = "bg-destructive/10 text-foreground border-destructive";
+                    else cls = "bg-muted/50 text-muted-foreground border-border";
                   }
                   return (
                     <button key={`${opt}-${i}`} type="button" disabled={showResult} onClick={() => submitAnswer(opt)}
-                      className={cn("px-4 py-3 rounded-lg border text-sm text-left transition-all", cls)}>
+                      className={cn("min-h-14 min-w-0 px-5 py-4 rounded-lg border text-base text-left break-words transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background", cls)}>
                       <span className="flex items-center gap-2">
                         {showResult && isRight && <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />}
                         {showResult && isThis && !isRight && <XCircle className="h-4 w-4 text-destructive shrink-0" />}
@@ -688,7 +684,7 @@ const Quiz = () => {
               </div>
             ) : (
               <div className="space-y-3">
-                <p className="text-xs text-muted-foreground text-center">
+                <label htmlFor="quiz-answer" className="block text-sm font-medium text-foreground">
                   {currentDisplayMode === "completion"
                     ? t("quiz.writeFullWord")
                     : current.questionType === "conjugation"
@@ -696,15 +692,16 @@ const Quiz = () => {
                     : current.questionType === "noun_form"
                     ? t("quiz.writeNounForm")
                     : t("quiz.writeTranslation", { lang: current.direction.toLabel.toLowerCase() })}
-                </p>
-                <form onSubmit={(e) => { e.preventDefault(); if (!showResult && typedAnswer.trim()) submitAnswer(typedAnswer); }} className="flex gap-2">
-                  <Input ref={inputRef} value={typedAnswer} onChange={(e) => setTypedAnswer(e.target.value)}
+                </label>
+                <form onSubmit={(e) => { e.preventDefault(); if (!showResult && typedAnswer.trim()) submitAnswer(typedAnswer); }} className="flex flex-col gap-3">
+                  <Input id="quiz-answer" ref={inputRef} value={typedAnswer} onChange={(e) => setTypedAnswer(e.target.value)}
                     aria-label={t("quiz.yourAnswerPlaceholder")}
-                    disabled={showResult} placeholder={t("quiz.yourAnswerPlaceholder")} className="flex-1" autoComplete="off" spellCheck={false} />
-                  <Button type="submit" disabled={showResult || !typedAnswer.trim()} size="sm">{t("common.answer")}</Button>
+                    disabled={showResult} placeholder={t("quiz.yourAnswerPlaceholder")} className="h-14 text-base sm:text-lg bg-card" autoComplete="off" spellCheck={false} />
+                  <Button type="submit" disabled={showResult || !typedAnswer.trim()} className="h-12 w-full text-base">{t("quiz.checkAnswer")}</Button>
                 </form>
+                <div role="status" aria-live="polite" aria-atomic="true">
                 {showResult && (
-                  <div className={cn("rounded-lg px-3 py-2.5 text-sm space-y-1", isCorrect ? "bg-primary/10 text-primary" : "bg-destructive/10 text-destructive")}>
+                  <div className={cn("rounded-xl border p-5 text-base space-y-2", isCorrect ? "bg-primary/10 text-primary border-primary/30" : "bg-destructive/10 text-foreground border-destructive/30")}>
                     {isTimedOut ? (
                       <div>
                         <span className="flex items-center gap-1.5"><Timer className="h-4 w-4" /> {t("quiz.timerExpired")}</span>
@@ -725,34 +722,42 @@ const Quiz = () => {
                     )}
                   </div>
                 )}
+                </div>
               </div>
             )}
 
-            {/* Timeout feedback for choice mode */}
-            {effectiveMode === "choice" && showResult && isTimedOut && (
-              <div className="rounded-lg px-3 py-2.5 text-sm bg-destructive/10 text-destructive space-y-1">
+            {/* Feedback for choice mode */}
+            <div role="status" aria-live="polite" aria-atomic="true">
+            {effectiveMode === "choice" && showResult && (
+              <div className={cn("rounded-xl border p-5 text-base space-y-2", isCorrect ? "bg-primary/10 text-primary border-primary/30" : "bg-destructive/10 text-foreground border-destructive/30")}>
+                {!isTimedOut && (isCorrect
+                  ? <span className="flex items-center gap-2"><CheckCircle2 className="h-5 w-5" aria-hidden="true" /> {t("common.correct")}</span>
+                  : <span className="flex items-center gap-2"><XCircle className="h-5 w-5" aria-hidden="true" /> {t("common.incorrect")}</span>)}
+                {isTimedOut && (
                 <span className="flex items-center gap-1.5"><Timer className="h-4 w-4" /> {t("quiz.timerExpired")}</span>
+                )}
                 <p className="text-foreground">{t("quiz.correctAnswer")}: <strong>{current.answer}</strong></p>
               </div>
             )}
+            </div>
 
             {/* Curated explanation (prepositions) */}
             {showResult && current.note && (
-              <p className="text-xs text-muted-foreground text-center">{current.note}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{current.note}</p>
             )}
 
 
             {/* Navigation */}
-            <div className="flex justify-between items-center pt-2">
+            <div className="flex items-center pt-1 pb-4">
               {!showResult ? (
-                <Button variant="ghost" size="sm" onClick={() => submitAnswer("__skipped__")} className="text-muted-foreground">
+                <Button variant="ghost" onClick={() => submitAnswer("__skipped__")} className="min-h-11 text-muted-foreground">
                   <SkipForward className="h-4 w-4 mr-1" /> {t("common.skip")}
                 </Button>
               ) : (
                 <div />
               )}
               {showResult && (
-                <Button onClick={nextQuestion} size="sm">
+                <Button onClick={nextQuestion} className="h-12 w-full text-base">
                   {currentIdx + 1 >= total ? t("quiz.seeResult") : t("common.next")}
                 </Button>
               )}

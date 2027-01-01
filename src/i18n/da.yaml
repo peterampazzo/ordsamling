@@ -107,6 +107,7 @@ quiz:
   correctCount: "{count} rigtige"
   yourAnswers: "Dine svar"
   correctAnswer: "Rigtigt svar"
+  checkAnswer: "Tjek svar"
   timerExpired: "Tiden udløb!"
   fillWord: "Udfyld ordet"
   context: "Kontekst"
